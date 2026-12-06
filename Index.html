@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Welcome to FASE X</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling for instant teleport/scroll jumps */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Ultra-smooth easing curves & transitions */
+    :root {
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    /* Smooth Animated Rainbow Gradients & Safari WebKit Prefixes */
+    @keyframes rainbowFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -22px, 0) scale(1.05); }
+    }
+
+    .rainbow-text {
+      background: linear-gradient(
+        270deg,
+        #ff3b3b,
+        #ff9f1c,
+        #ffe600,
+        #2ec4b6,
+        #3a86ff,
+        #8338ec,
+        #ff006e,
+        #ff3b3b
+      );
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbowFlow 7s ease-in-out infinite;
+    }
+
+    .rainbow-border-glow {
+      position: relative;
+      transition: transform 0.45s var(--ease-smooth);
+    }
+
+    .rainbow-border-glow::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 1.25rem;
+      background: linear-gradient(
+        270deg,
+        #ff3b3b,
+        #ff9f1c,
+        #ffe600,
+        #2ec4b6,
+        #3a86ff,
+        #8338ec,
+        #ff006e,
+        #ff3b3b
+      );
+      background-size: 300% 300%;
+      animation: rainbowFlow 6s linear infinite;
+      z-index: -1;
+      opacity: 0.72;
+      filter: blur(11px);
+      transition: opacity 0.45s var(--ease-smooth), transform 0.45s var(--ease-smooth);
+    }
+
+    .rainbow-border-glow:hover::before {
+      opacity: 1;
+    }
+
+    .rainbow-pill {
+      background: linear-gradient(
+        270deg,
+        #ff3b3b,
+        #ff9f1c,
+        #2ec4b6,
+        #3a86ff,
+        #8338ec,
+        #ff006e,
+        #ff3b3b
+      );
+      background-size: 300% 300%;
+      animation: rainbowFlow 6s ease-in-out infinite;
+    }
+
+    .ambient-orb {
+      background: conic-gradient(
+        from 90deg at 50% 50%,
+        #ff3b3b,
+        #ff9f1c,
+        #ffe600,
+        #2ec4b6,
+        #3a86ff,
+        #8338ec,
+        #ff006e,
+        #ff3b3b
+      );
+      animation: floatSlow 9s var(--ease-smooth) infinite;
+    }
+
+    /* Glassmorphism backdrop support for Safari */
+    .glass-panel {
+      background: rgba(17, 17, 27, 0.78);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      transition: transform 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+    }
+
+    .ui-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Collapsible Script Pad Reveal Animation */
+    .script-pad-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        grid-template-rows 0.42s var(--ease-smooth),
+        opacity 0.34s var(--ease-smooth),
+        transform 0.42s var(--ease-smooth);
+    }
+
+    .script-pad-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .script-pad-inner {
+      overflow: hidden;
+    }
+
+    /* Smooth modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s var(--ease-smooth);
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      transform: scale(0.95) translateY(12px);
+      transition: transform 0.38s var(--ease-spring);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-[#09090f] text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-purple-500/30 selection:text-white">
+
+  <!-- Ambient Rainbow Background Glow -->
+  <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="ambient-orb absolute -top-32 left-1/2 -translate-x-1/2 w-[34rem] h-[34rem] sm:w-[48rem] sm:h-[48rem] rounded-full opacity-20 blur-3xl"></div>
+    <div class="ambient-orb absolute -bottom-40 left-1/4 w-[26rem] h-[26rem] sm:w-[38rem] sm:h-[38rem] rounded-full opacity-15 blur-3xl" style="animation-delay: -4s;"></div>
+    <!-- Subtle Grid Overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#ffffff12_1px,transparent_1px)] [background-size:24px_24px] opacity-40"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl rainbow-pill p-[2px] shadow-lg">
+        <div class="w-full h-full bg-[#0d0d16] rounded-[10px] flex items-center justify-center font-black text-xs tracking-wider text-white">
+          FX
+        </div>
+      </div>
+      <span class="font-extrabold tracking-tight text-base sm:text-lg text-white">FASE X</span>
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <a
+        href="#script-ui-section"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 transition"
+      >
+        <span>2 UIs (ERO &amp; PREMIUM)</span>
+      </a>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Online
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Hero Centerpiece -->
+  <main id="top-hero" class="relative z-10 flex items-center justify-center px-4 sm:px-6 pt-10 pb-16 min-h-[82vh]">
+    <div class="w-full max-w-2xl rainbow-border-glow rounded-2xl">
+      <div class="glass-panel border border-white/10 rounded-2xl p-7 sm:p-12 text-center shadow-2xl">
+        <!-- Top Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs sm:text-sm font-medium text-slate-200 mb-6">
+          <span class="rainbow-text font-bold">✦ NEXT-GEN INTERFACE</span>
+        </div>
+
+        <!-- Main Rainbow Title -->
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.1] mb-4">
+          <span class="rainbow-text">Welcome to FASE X</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-slate-300/90 text-base sm:text-lg max-w-lg mx-auto leading-relaxed mb-9">
+          Smooth performance, clean design, and instant access to our latest tools and modular scripts—built for speed and simplicity.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4">
+          <!-- Button 1: Learn more about us -->
+          <button
+            id="openAboutBtn"
+            type="button"
+            class="group relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] active:scale-[0.98] border border-white/15 text-white font-semibold text-sm sm:text-base transition-all duration-200 cursor-pointer"
+          >
+            <svg class="w-5 h-5 text-sky-400 transition-transform duration-200 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Learn more about us</span>
+          </button>
+
+          <!-- Button 2: Get Script (Teleports/Scrolls to Dual UI Section) -->
+          <a
+            id="openScriptBtn"
+            href="#script-ui-section"
+            class="group relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl rainbow-pill active:scale-[0.98] text-white font-bold text-sm sm:text-base shadow-lg shadow-purple-500/25 hover:brightness-110 transition-all duration-200 cursor-pointer"
+          >
+            <svg class="w-5 h-5 text-white transition-transform duration-200 group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+            <span>Get Script</span>
+          </a>
+        </div>
+
+        <!-- Subtle Feature Highlights -->
+        <div class="mt-10 pt-6 border-t border-white/10 grid grid-cols-3 gap-3 text-center">
+          <div>
+            <div class="text-white font-bold text-sm sm:text-base">Smooth UI</div>
+            <div class="text-slate-400 text-xs mt-0.5">Fluid animations</div>
+          </div>
+          <div>
+            <div class="text-white font-bold text-sm sm:text-base">Dual Mode</div>
+            <div class="text-slate-400 text-xs mt-0.5">ERO &amp; Premium</div>
+          </div>
+          <div>
+            <div class="text-white font-bold text-sm sm:text-base">1-Tap Copy</div>
+            <div class="text-slate-400 text-xs mt-0.5">Ready anywhere</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TWO LARGE UI SECTION (ERO & PREMIUM) -->
+  <section id="script-ui-section" class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-20 scroll-mt-4">
+    <div class="text-center mb-10">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-white/[0.06] border border-white/10 text-slate-300 mb-3">
+        <span class="rainbow-text">✦ SELECT YOUR UI</span>
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white">
+        Choose <span class="rainbow-text">1st UI</span> or <span class="rainbow-text">2nd UI</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed">
+        Spacious cards for <strong class="text-emerald-300">ERO</strong> and <strong class="text-amber-300">PREMIUM</strong>. Click <strong class="text-white">Copy Script</strong> to copy immediately or <strong class="text-white">Open Script Pad</strong> to inspect the Luau code on demand.
+      </p>
+    </div>
+
+    <!-- Wide Two-Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-8 items-stretch">
+
+      <!-- 1ST UI CARD: ERO (Large & Spacious, No Script Below Until Clicked) -->
+      <article class="ui-card glass-panel border border-white/15 hover:border-emerald-400/45 rounded-3xl p-7 sm:p-9 min-h-[26rem] sm:min-h-[29rem] flex flex-col justify-between shadow-2xl">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+              1ST UI • ERO
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-emerald-300/90">Standalone Edition</span>
+          </div>
+
+          <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight">ERO</h3>
+          <p class="text-sm sm:text-base text-slate-300/90 mt-2.5 leading-relaxed">
+            Clean, smooth UI with a circular <strong class="text-white">FX</strong> toggle button, animated rainbow <strong class="text-white">ERO</strong> header, left movement panel (<strong class="text-white">80 Speed</strong>, <strong class="text-white">150 Jump Power</strong>, <strong class="text-white">Double Jump</strong>, <strong class="text-white">Fly (Smooth)</strong>), and a right-side <strong class="text-white">Script Executor</strong>.
+          </p>
+
+          <div class="mt-6 grid grid-cols-2 gap-3 text-left">
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
+              <div class="text-xs font-bold text-emerald-300">Movement Suite</div>
+              <div class="text-xs text-slate-400 mt-1">Speed, Jump, Double Jump &amp; Fly</div>
+            </div>
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
+              <div class="text-xs font-bold text-emerald-300">Executor Panel</div>
+              <div class="text-xs text-slate-400 mt-1">Run, Clear &amp; status feedback</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-white/10">
+          <div id="eroCardFeedback" class="text-xs font-semibold text-emerald-400 mb-3 min-h-[1rem]"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <button
+              type="button"
+              onclick="openScriptPad('ero')"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.15] active:scale-[0.985] border border-white/15 text-white font-bold text-sm sm:text-base transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+              <span>Open Script Pad</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="copyScriptByType('ero')"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.985] text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copyEroCardLabel">Copy Script</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2ND UI CARD: PREMIUM (Large & Spacious, No Script Below Until Clicked) -->
+      <article class="ui-card glass-panel border border-amber-400/35 hover:border-amber-400/65 rounded-3xl p-7 sm:p-9 min-h-[26rem] sm:min-h-[29rem] flex flex-col justify-between shadow-2xl">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide bg-amber-500/15 text-amber-300 border border-amber-400/35">
+              2ND UI • PREMIUM
+            </span>
+            <span class="text-xs sm:text-sm font-bold text-amber-300">★ DUAL MODE</span>
+          </div>
+
+          <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight">PREMIUM</h3>
+          <p class="text-sm sm:text-base text-slate-300/90 mt-2.5 leading-relaxed">
+            Everything in <strong class="text-white">ERO</strong> plus instant mode switching between <strong class="text-white">ERO</strong> and <strong class="text-amber-300">PREMIUM</strong>, unlocking the <strong class="text-amber-300">Teleport Tool</strong>, <strong class="text-amber-300">Teleport To Player</strong> selector, and <strong class="text-amber-300">Aimbot (Smooth)</strong>.
+          </p>
+
+          <div class="mt-6 grid grid-cols-2 gap-3 text-left">
+            <div class="rounded-2xl bg-amber-500/[0.06] border border-amber-400/20 p-3.5">
+              <div class="text-xs font-bold text-amber-300">Teleportation</div>
+              <div class="text-xs text-slate-400 mt-1">Click TP tool &amp; target player TP</div>
+            </div>
+            <div class="rounded-2xl bg-amber-500/[0.06] border border-amber-400/20 p-3.5">
+              <div class="text-xs font-bold text-amber-300">Smooth Aimbot</div>
+              <div class="text-xs text-slate-400 mt-1">Crosshair target assist &amp; mode switch</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-amber-400/15">
+          <div id="premiumCardFeedback" class="text-xs font-semibold text-amber-300 mb-3 min-h-[1rem]"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <button
+              type="button"
+              onclick="openScriptPad('premium')"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 active:scale-[0.985] border border-amber-400/35 text-amber-200 font-bold text-sm sm:text-base transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+              <span>Open Script Pad</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="copyScriptByType('premium')"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-[0.985] text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copyPremiumCardLabel">Copy Script</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Back to Top Link -->
+    <div class="mt-10 text-center">
+      <a
+        href="#top-hero"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-slate-300 hover:text-white transition"
+      >
+        <span>↑ Back to Top</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 w-full max-w-6xl mx-auto px-5 py-6 text-center text-xs text-slate-500">
+    &copy; <span id="year"></span> FASE X. Crafted for smooth mobile &amp; desktop browsing.
+  </footer>
+
+  <!-- ON-DEMAND SCRIPT PAD MODAL (Opens Only When Clicking "Open Script Pad") -->
+  <div
+    id="scriptPadModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="scriptPadTitle"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+  >
+    <div class="modal-card w-full max-w-3xl bg-[#11111b] border border-white/15 rounded-3xl p-6 sm:p-7 shadow-2xl relative flex flex-col max-h-[88vh]">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="scriptPadBadge" class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">1ST UI • ERO</span>
+          <h2 id="scriptPadTitle" class="text-2xl font-black text-white mt-0.5">Script Pad — ERO</h2>
+        </div>
+        <button
+          type="button"
+          data-close-modal="scriptPadModal"
+          aria-label="Close Script Pad"
+          class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-[#09090f] border border-white/10 p-4 overflow-hidden flex-1 flex flex-col">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-2.5">
+          <span class="font-mono text-slate-300">Luau Script</span>
+          <span id="padCopyFeedback" class="font-semibold text-emerald-400"></span>
+        </div>
+        <textarea
+          id="padScriptArea"
+          readonly
+          spellcheck="false"
+          class="w-full h-72 sm:h-80 bg-transparent text-emerald-300 font-mono text-xs sm:text-sm resize-none focus:outline-none leading-relaxed"
+        ></textarea>
+      </div>
+
+      <div class="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button
+          type="button"
+          data-close-modal="scriptPadModal"
+          class="px-5 py-3 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-slate-200 font-semibold text-sm transition cursor-pointer"
+        >
+          Close Pad
+        </button>
+        <button
+          id="padCopyBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span id="padCopyLabel">Copy Script</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Learn More About Us -->
+  <div
+    id="aboutModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="aboutModalTitle"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+  >
+    <div class="modal-card w-full max-w-lg bg-[#12121c] border border-white/15 rounded-2xl p-6 sm:p-7 shadow-2xl relative">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">About FASE X</span>
+          <h2 id="aboutModalTitle" class="text-2xl font-extrabold text-white mt-0.5">Built for Clean Control</h2>
+        </div>
+        <button
+          type="button"
+          data-close-modal="aboutModal"
+          aria-label="Close About Modal"
+          class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+        <p>
+          <strong class="text-white">FASE X</strong> is focused on creating lightweight, responsive, and easy-to-use UI tools with zero clutter.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
+            <div class="font-semibold text-white text-sm mb-1">⚡ Fast &amp; Lightweight</div>
+            <p class="text-xs text-slate-400">Designed with smooth transitions and minimal overhead across devices.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
+            <div class="font-semibold text-white text-sm mb-1">🎨 Signature Style</div>
+            <p class="text-xs text-slate-400">Sleek dark surfaces paired with dynamic rainbow accents and clear controls.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button
+          type="button"
+          data-close-modal="aboutModal"
+          class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition cursor-pointer"
+        >
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Luau Scripts (Zero "FASE X" occurrences)
+    const LUAU_SCRIPTS = {
+      ero: `-- ERO (Standalone: Smooth UI + Circular Toggle + Left Movement + Right Executor)
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local existingGui = playerGui:FindFirstChild("Ero_Gui")
+if existingGui then
+\texistingGui:Destroy()
+end
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "Ero_Gui"
+screenGui.ResetOnSpawn = false
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.Parent = playerGui
+
+-- Circular Toggle Button (Top-Left)
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Name = "ToggleButton"
+toggleBtn.Size = UDim2.new(0, 56, 0, 56)
+toggleBtn.Position = UDim2.new(0, 16, 0, 16)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(20, 20, 32)
+toggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleBtn.Font = Enum.Font.GothamBlack
+toggleBtn.TextSize = 14
+toggleBtn.Text = "FX"
+toggleBtn.BorderSizePixel = 0
+toggleBtn.Parent = screenGui
+
+local toggleCorner = Instance.new("UICorner")
+toggleCorner.CornerRadius = UDim.new(1, 0)
+toggleCorner.Parent = toggleBtn
+
+local toggleStroke = Instance.new("UIStroke")
+toggleStroke.Color = Color3.fromRGB(165, 115, 255)
+toggleStroke.Thickness = 2.2
+toggleStroke.Parent = toggleBtn
+
+-- Main Window
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 640, 0, 440)
+mainFrame.Position = UDim2.new(0.5, -320, 0.5, -220)
+mainFrame.BackgroundColor3 = Color3.fromRGB(14, 14, 21)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.ClipsDescendants = true
+mainFrame.Parent = screenGui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 14)
+mainCorner.Parent = mainFrame
+
+local mainStroke = Instance.new("UIStroke")
+mainStroke.Color = Color3.fromRGB(80, 80, 115)
+mainStroke.Thickness = 1.8
+mainStroke.Parent = mainFrame
+
+local mainScale = Instance.new("UIScale")
+mainScale.Scale = 1
+mainScale.Parent = mainFrame
+
+-- Header Bar (Draggable)
+local header = Instance.new("Frame")
+header.Name = "Header"
+header.Size = UDim2.new(1, 0, 0, 48)
+header.BackgroundColor3 = Color3.fromRGB(22, 22, 33)
+header.BorderSizePixel = 0
+header.Parent = mainFrame
+
+local headerCorner = Instance.new("UICorner")
+headerCorner.CornerRadius = UDim.new(0, 14)
+headerCorner.Parent = header
+
+-- Rainbow Title Label
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Name = "RainbowTitle"
+titleLabel.Size = UDim2.new(1, -70, 1, 0)
+titleLabel.Position = UDim2.new(0, 16, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "ERO"
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.Font = Enum.Font.GothamBlack
+titleLabel.TextSize = 19
+titleLabel.Parent = header
+
+local rainbowGradient = Instance.new("UIGradient")
+rainbowGradient.Color = ColorSequence.new({
+\tColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 55, 55)),
+\tColorSequenceKeypoint.new(0.17, Color3.fromRGB(255, 165, 35)),
+\tColorSequenceKeypoint.new(0.34, Color3.fromRGB(255, 245, 55)),
+\tColorSequenceKeypoint.new(0.50, Color3.fromRGB(55, 255, 120)),
+\tColorSequenceKeypoint.new(0.67, Color3.fromRGB(55, 195, 255)),
+\tColorSequenceKeypoint.new(0.84, Color3.fromRGB(155, 85, 255)),
+\tColorSequenceKeypoint.new(1.00, Color3.fromRGB(255, 65, 180)),
+})
+rainbowGradient.Parent = titleLabel
+
+-- Close Button
+local closeBtn = Instance.new("TextButton")
+closeBtn.Name = "CloseButton"
+closeBtn.Size = UDim2.new(0, 30, 0, 30)
+closeBtn.Position = UDim2.new(1, -40, 0.5, -15)
+closeBtn.BackgroundColor3 = Color3.fromRGB(42, 42, 58)
+closeBtn.TextColor3 = Color3.fromRGB(240, 240, 250)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 14
+closeBtn.Text = "X"
+closeBtn.BorderSizePixel = 0
+closeBtn.Parent = header
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 8)
+closeCorner.Parent = closeBtn
+
+-- Left Panel: Movement Features
+local leftPanel = Instance.new("Frame")
+leftPanel.Name = "LeftFeaturesPanel"
+leftPanel.Size = UDim2.new(0.41, -16, 1, -64)
+leftPanel.Position = UDim2.new(0, 12, 0, 56)
+leftPanel.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
+leftPanel.BorderSizePixel = 0
+leftPanel.Parent = mainFrame
+
+local leftCorner = Instance.new("UICorner")
+leftCorner.CornerRadius = UDim.new(0, 10)
+leftCorner.Parent = leftPanel
+
+local leftStroke = Instance.new("UIStroke")
+leftStroke.Color = Color3.fromRGB(54, 54, 78)
+leftStroke.Thickness = 1.2
+leftStroke.Parent = leftPanel
+
+local leftTitle = Instance.new("TextLabel")
+leftTitle.Size = UDim2.new(1, -16, 0, 30)
+leftTitle.Position = UDim2.new(0, 8, 0, 6)
+leftTitle.BackgroundTransparency = 1
+leftTitle.Text = "MOVEMENT & CONTROLS"
+leftTitle.TextColor3 = Color3.fromRGB(175, 190, 255)
+leftTitle.TextXAlignment = Enum.TextXAlignment.Left
+leftTitle.Font = Enum.Font.GothamBold
+leftTitle.TextSize = 13
+leftTitle.Parent = leftPanel
+
+local leftList = Instance.new("ScrollingFrame")
+leftList.Size = UDim2.new(1, -16, 1, -44)
+leftList.Position = UDim2.new(0, 8, 0, 38)
+leftList.BackgroundTransparency = 1
+leftList.ScrollBarThickness = 4
+leftList.CanvasSize = UDim2.new(0, 0, 0, 0)
+leftList.AutomaticCanvasSize = Enum.AutomaticSize.Y
+leftList.Parent = leftPanel
+
+local leftLayout = Instance.new("UIListLayout")
+leftLayout.Padding = UDim.new(0, 8)
+leftLayout.SortOrder = Enum.SortOrder.LayoutOrder
+leftLayout.Parent = leftList
+
+-- Right Panel: Script Box + Bottom Execute Controls
+local rightPanel = Instance.new("Frame")
+rightPanel.Name = "RightExecutorPanel"
+rightPanel.Size = UDim2.new(0.59, -12, 1, -64)
+rightPanel.Position = UDim2.new(0.41, 0, 0, 56)
+rightPanel.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
+rightPanel.BorderSizePixel = 0
+rightPanel.Parent = mainFrame
+
+local rightCorner = Instance.new("UICorner")
+rightCorner.CornerRadius = UDim.new(0, 10)
+rightCorner.Parent = rightPanel
+
+local rightStroke = Instance.new("UIStroke")
+rightStroke.Color = Color3.fromRGB(54, 54, 78)
+rightStroke.Thickness = 1.2
+rightStroke.Parent = rightPanel
+
+local rightTitle = Instance.new("TextLabel")
+rightTitle.Size = UDim2.new(1, -16, 0, 30)
+rightTitle.Position = UDim2.new(0, 10, 0, 6)
+rightTitle.BackgroundTransparency = 1
+rightTitle.Text = "SCRIPT EXECUTOR"
+rightTitle.TextColor3 = Color3.fromRGB(120, 240, 180)
+rightTitle.TextXAlignment = Enum.TextXAlignment.Left
+rightTitle.Font = Enum.Font.GothamBold
+rightTitle.TextSize = 13
+rightTitle.Parent = rightPanel
+
+local scriptBox = Instance.new("TextBox")
+scriptBox.Name = "ScriptInput"
+scriptBox.Size = UDim2.new(1, -20, 1, -118)
+scriptBox.Position = UDim2.new(0, 10, 0, 38)
+scriptBox.BackgroundColor3 = Color3.fromRGB(13, 13, 19)
+scriptBox.TextColor3 = Color3.fromRGB(225, 255, 235)
+scriptBox.PlaceholderColor3 = Color3.fromRGB(115, 115, 145)
+scriptBox.PlaceholderText = "-- Paste script or require(id / ModuleScript) here..."
+scriptBox.Text = ""
+scriptBox.MultiLine = true
+scriptBox.ClearTextOnFocus = false
+scriptBox.TextWrapped = true
+scriptBox.TextXAlignment = Enum.TextXAlignment.Left
+scriptBox.TextYAlignment = Enum.TextYAlignment.Top
+scriptBox.Font = Enum.Font.Code
+scriptBox.TextSize = 14
+scriptBox.BorderSizePixel = 0
+scriptBox.Parent = rightPanel
+
+local boxCorner = Instance.new("UICorner")
+boxCorner.CornerRadius = UDim.new(0, 8)
+boxCorner.Parent = scriptBox
+
+local boxStroke = Instance.new("UIStroke")
+boxStroke.Color = Color3.fromRGB(58, 58, 82)
+boxStroke.Thickness = 1.2
+boxStroke.Parent = scriptBox
+
+local boxPadding = Instance.new("UIPadding")
+boxPadding.PaddingTop = UDim.new(0, 10)
+boxPadding.PaddingBottom = UDim.new(0, 10)
+boxPadding.PaddingLeft = UDim.new(0, 10)
+boxPadding.PaddingRight = UDim.new(0, 10)
+boxPadding.Parent = scriptBox
+
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Name = "StatusLabel"
+statusLabel.Size = UDim2.new(1, -20, 0, 22)
+statusLabel.Position = UDim2.new(0, 10, 1, -74)
+statusLabel.BackgroundTransparency = 1
+statusLabel.TextColor3 = Color3.fromRGB(175, 175, 205)
+statusLabel.TextXAlignment = Enum.TextXAlignment.Left
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.TextSize = 12
+statusLabel.Text = "Status: Ready (ERO)"
+statusLabel.Parent = rightPanel
+
+local runBtn = Instance.new("TextButton")
+runBtn.Name = "ExecuteButton"
+runBtn.Size = UDim2.new(0.66, -14, 0, 40)
+runBtn.Position = UDim2.new(0, 10, 1, -48)
+runBtn.BackgroundColor3 = Color3.fromRGB(42, 130, 82)
+runBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+runBtn.Font = Enum.Font.GothamBold
+runBtn.TextSize = 14
+runBtn.Text = "Execute"
+runBtn.BorderSizePixel = 0
+runBtn.Parent = rightPanel
+
+local runCorner = Instance.new("UICorner")
+runCorner.CornerRadius = UDim.new(0, 8)
+runCorner.Parent = runBtn
+
+local clearBtn = Instance.new("TextButton")
+clearBtn.Name = "ClearButton"
+clearBtn.Size = UDim2.new(0.34, -10, 0, 40)
+clearBtn.Position = UDim2.new(0.66, 0, 1, -48)
+clearBtn.BackgroundColor3 = Color3.fromRGB(48, 48, 66)
+clearBtn.TextColor3 = Color3.fromRGB(240, 240, 250)
+clearBtn.Font = Enum.Font.GothamBold
+clearBtn.TextSize = 14
+clearBtn.Text = "Clear"
+clearBtn.BorderSizePixel = 0
+clearBtn.Parent = rightPanel
+
+local clearCorner = Instance.new("UICorner")
+clearCorner.CornerRadius = UDim.new(0, 8)
+clearCorner.Parent = clearBtn
+
+-- Smooth Open / Close
+local isGuiOpen = true
+local function setGuiVisible(visible)
+\tisGuiOpen = visible
+\tif visible then
+\t\tmainFrame.Visible = true
+\t\tmainScale.Scale = 0.92
+\t\tTweenService:Create(
+\t\t\tmainScale,
+\t\t\tTweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+\t\t\t{ Scale = 1 }
+\t\t):Play()
+\telse
+\t\tlocal tween = TweenService:Create(
+\t\t\tmainScale,
+\t\t\tTweenInfo.new(0.16, Enum.EasingStyle.Quint, Enum.EasingDirection.In),
+\t\t\t{ Scale = 0.92 }
+\t\t)
+\t\ttween:Play()
+\t\ttween.Completed:Connect(function()
+\t\t\tif not isGuiOpen then
+\t\t\t\tmainFrame.Visible = false
+\t\t\tend
+\t\tend)
+\tend
+end
+
+toggleBtn.MouseButton1Click:Connect(function()
+\tsetGuiVisible(not isGuiOpen)
+end)
+
+closeBtn.MouseButton1Click:Connect(function()
+\tsetGuiVisible(false)
+end)
+
+-- Smooth Dragging
+local dragging, dragInput, dragStart, startPos
+header.InputBegan:Connect(function(input)
+\tif input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+\t\tdragging = true
+\t\tdragStart = input.Position
+\t\tstartPos = mainFrame.Position
+
+\t\tinput.Changed:Connect(function()
+\t\t\tif input.UserInputState == Enum.UserInputState.End then
+\t\t\t\tdragging = false
+\t\t\tend
+\t\tend)
+\tend
+end)
+
+header.InputChanged:Connect(function(input)
+\tif input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+\t\tdragInput = input
+\tend
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+\tif input == dragInput and dragging then
+\t\tlocal delta = input.Position - dragStart
+\t\tlocal targetPos = UDim2.new(
+\t\t\tstartPos.X.Scale,
+\t\t\tstartPos.X.Offset + delta.X,
+\t\t\tstartPos.Y.Scale,
+\t\t\tstartPos.Y.Offset + delta.Y
+\t\t)
+\t\tTweenService:Create(
+\t\t\tmainFrame,
+\t\t\tTweenInfo.new(0.06, Enum.EasingStyle.Linear, Enum.EasingDirection.Out),
+\t\t\t{ Position = targetPos }
+\t\t):Play()
+\tend
+end)
+
+local function createLeftToggle(labelText, order, callback)
+\tlocal btn = Instance.new("TextButton")
+\tbtn.Size = UDim2.new(1, 0, 0, 42)
+\tbtn.BackgroundColor3 = Color3.fromRGB(30, 30, 44)
+\tbtn.TextColor3 = Color3.fromRGB(240, 240, 250)
+\tbtn.Font = Enum.Font.GothamSemibold
+\tbtn.TextSize = 14
+\tbtn.Text = labelText .. ": OFF"
+\tbtn.LayoutOrder = order
+\tbtn.BorderSizePixel = 0
+\tbtn.Parent = leftList
+
+\tlocal corner = Instance.new("UICorner")
+\tcorner.CornerRadius = UDim.new(0, 8)
+\tcorner.Parent = btn
+
+\tlocal stroke = Instance.new("UIStroke")
+\tstroke.Color = Color3.fromRGB(65, 65, 92)
+\tstroke.Thickness = 1
+\tstroke.Parent = btn
+
+\tlocal state = false
+\tbtn.MouseButton1Click:Connect(function()
+\t\tstate = not state
+\t\tbtn.Text = labelText .. (state and ": ON" or ": OFF")
+\t\tlocal targetColor = state and Color3.fromRGB(45, 125, 80) or Color3.fromRGB(30, 30, 44)
+\t\tTweenService:Create(
+\t\t\tbtn,
+\t\t\tTweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+\t\t\t{ BackgroundColor3 = targetColor }
+\t\t):Play()
+\t\tcallback(state)
+\tend)
+end
+
+local speed80Enabled = false
+local jump150Enabled = false
+local doubleJumpEnabled = false
+local flyEnabled = false
+local flySpeed = 80
+local airJumpsLeft = 1
+
+local flyVelocity = nil
+local flyGyro = nil
+
+local function applyJumpPower(hum, enabled)
+\tif not hum then return end
+\tif enabled then
+\t\thum.UseJumpPower = true
+\t\thum.JumpPower = 150
+\telse
+\t\thum.JumpPower = 50
+\t\thum.UseJumpPower = false
+\t\thum.JumpHeight = 7.2
+\tend
+end
+
+local function clearFlyMovers()
+\tif flyVelocity then flyVelocity:Destroy() flyVelocity = nil end
+\tif flyGyro then flyGyro:Destroy() flyGyro = nil end
+end
+
+local function setFlyState(enabled)
+\tflyEnabled = enabled
+\tlocal char = player.Character
+\tlocal root = char and char:FindFirstChild("HumanoidRootPart")
+\tlocal hum = char and char:FindFirstChildOfClass("Humanoid")
+
+\tif enabled and root and hum then
+\t\tclearFlyMovers()
+\t\thum.PlatformStand = true
+\t\troot.AssemblyLinearVelocity = Vector3.zero
+\t\troot.AssemblyAngularVelocity = Vector3.zero
+
+\t\tlocal bv = Instance.new("BodyVelocity")
+\t\tbv.Name = "FlyVelocity"
+\t\tbv.MaxForce = Vector3.new(1e6, 1e6, 1e6)
+\t\tbv.P = 12500
+\t\tbv.Velocity = Vector3.zero
+\t\tbv.Parent = root
+\t\tflyVelocity = bv
+
+\t\tlocal bg = Instance.new("BodyGyro")
+\t\tbg.Name = "FlyGyro"
+\t\tbg.MaxTorque = Vector3.new(1e6, 1e6, 1e6)
+\t\tbg.P = 8000
+\t\tbg.D = 250
+\t\tbg.CFrame = root.CFrame
+\t\tbg.Parent = root
+\t\tflyGyro = bg
+\telse
+\t\tclearFlyMovers()
+\t\tif hum then hum.PlatformStand = false end
+\t\tif root then
+\t\t\troot.AssemblyLinearVelocity = Vector3.zero
+\t\t\troot.AssemblyAngularVelocity = Vector3.zero
+\t\tend
+\tend
+end
+
+UserInputService.JumpRequest:Connect(function()
+\tif not doubleJumpEnabled or flyEnabled then return end
+\tlocal char = player.Character
+\tlocal hum = char and char:FindFirstChildOfClass("Humanoid")
+\tlocal root = char and char:FindFirstChild("HumanoidRootPart")
+\tif not hum or not root then return end
+
+\tlocal state = hum:GetState()
+\tif state == Enum.HumanoidStateType.Freefall or state == Enum.HumanoidStateType.FallingDown then
+\t\tif airJumpsLeft > 0 then
+\t\t\tairJumpsLeft -= 1
+\t\t\thum:ChangeState(Enum.HumanoidStateType.Jumping)
+\t\t\troot.AssemblyLinearVelocity = Vector3.new(
+\t\t\t\troot.AssemblyLinearVelocity.X,
+\t\t\t\tmath.max(root.AssemblyLinearVelocity.Y, 120),
+\t\t\t\troot.AssemblyLinearVelocity.Z
+\t\t\t)
+\t\tend
+\tend
+end)
+
+local function hookCharacter(char)
+\tairJumpsLeft = 1
+\tclearFlyMovers()
+\tlocal hum = char:WaitForChild("Humanoid", 5)
+\tif hum then
+\t\thum.StateChanged:Connect(function(_, newState)
+\t\t\tif newState == Enum.HumanoidStateType.Landed or newState == Enum.HumanoidStateType.Running then
+\t\t\t\tairJumpsLeft = 1
+\t\t\tend
+\t\tend)
+\t\tif speed80Enabled then hum.WalkSpeed = 80 end
+\t\tif jump150Enabled then applyJumpPower(hum, true) end
+\t\tif flyEnabled then
+\t\t\ttask.defer(function()
+\t\t\t\tif flyEnabled then setFlyState(true) end
+\t\t\tend)
+\t\tend
+\tend
+end
+
+if player.Character then hookCharacter(player.Character) end
+player.CharacterAdded:Connect(hookCharacter)
+
+createLeftToggle("80 Speed", 1, function(enabled)
+\tspeed80Enabled = enabled
+\tlocal hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+\tif hum then hum.WalkSpeed = enabled and 80 or 16 end
+end)
+
+createLeftToggle("150 Jump Power", 2, function(enabled)
+\tjump150Enabled = enabled
+\tlocal hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+\tapplyJumpPower(hum, enabled)
+end)
+
+createLeftToggle("Double Jump", 3, function(enabled)
+\tdoubleJumpEnabled = enabled
+\tairJumpsLeft = 1
+end)
+
+createLeftToggle("Fly (Smooth)", 4, function(enabled)
+\tsetFlyState(enabled)
+end)
+
+local function resolveRequire(target)
+\tif typeof(target) == "number" then
+\t\tif typeof(game.HttpGet) == "function" and typeof(loadstring) == "function" then
+\t\t\tlocal okHttp, body = pcall(function()
+\t\t\t\treturn game:HttpGet("https://assetdelivery.roblox.com/v1/asset/?id=" .. tostring(target))
+\t\t\tend)
+\t\t\tif okHttp and type(body) == "string" and #body > 0 then
+\t\t\t\tlocal chunk = loadstring(body)
+\t\t\t\tif chunk then return chunk() end
+\t\t\tend
+\t\tend
+\t\tif typeof(game.GetObjects) == "function" then
+\t\t\tlocal okObj, objs = pcall(function()
+\t\t\t\treturn game:GetObjects("rbxassetid://" .. tostring(target))
+\t\t\tend)
+\t\t\tif okObj and type(objs) == "table" then
+\t\t\t\tfor _, obj in ipairs(objs) do
+\t\t\t\t\tif obj:IsA("ModuleScript") then return require(obj) end
+\t\t\t\tend
+\t\t\tend
+\t\tend
+\t\terror("Could not load required asset ID: " .. tostring(target))
+\tend
+\treturn require(target)
+end
+
+local function runCode(sourceCode)
+\tlocal loader = (typeof(loadstring) == "function") and loadstring or nil
+\tif not loader then return false, "loadstring unavailable in this environment" end
+\tlocal fn, compileErr = loader(sourceCode)
+\tif not fn then return false, "Syntax Error: " .. tostring(compileErr) end
+\tif typeof(setfenv) == "function" then
+\t\tlocal env = setmetatable({ require = resolveRequire }, {
+\t\t\t__index = function(_, k) return getfenv(0)[k] end,
+\t\t\t__newindex = function(_, k, v) getfenv(0)[k] = v end,
+\t\t})
+\t\tsetfenv(fn, env)
+\tend
+\tlocal ok, runErr = pcall(fn)
+\tif not ok then return false, "Runtime Error: " .. tostring(runErr) end
+\treturn true, "Executed successfully"
+end
+
+runBtn.MouseButton1Click:Connect(function()
+\tlocal sourceCode = scriptBox.Text
+\tif sourceCode == "" or sourceCode:match("^%s*$") then
+\t\tstatusLabel.Text = "Status: Script box is empty"
+\t\treturn
+\tend
+\tstatusLabel.Text = "Status: Executing..."
+\ttask.spawn(function()
+\t\tlocal ok, msg = runCode(sourceCode)
+\t\tstatusLabel.Text = ok and ("Status: " .. msg) or msg
+\tend)
+end)
+
+clearBtn.MouseButton1Click:Connect(function()
+\tscriptBox.Text = ""
+\tstatusLabel.Text = "Status: Cleared"
+end)
+
+local hueOffset = 0
+RunService.RenderStepped:Connect(function(dt)
+\thueOffset = (hueOffset + dt * 0.35) % 1
+\trainbowGradient.Offset = Vector2.new(hueOffset - 0.5, 0)
+
+\tlocal char = player.Character
+\tlocal hum = char and char:FindFirstChildOfClass("Humanoid")
+\tlocal root = char and char:FindFirstChild("HumanoidRootPart")
+\tlocal camera = workspace.CurrentCamera
+
+\tif hum and speed80Enabled and hum.WalkSpeed ~= 80 then
+\t\thum.WalkSpeed = 80
+\tend
+
+\tif hum and jump150Enabled and (not hum.UseJumpPower or hum.JumpPower ~= 150) then
+\t\tapplyJumpPower(hum, true)
+\tend
+
+\tif flyEnabled and root and hum and camera then
+\t\tif not flyVelocity or not flyVelocity.Parent or not flyGyro or not flyGyro.Parent then
+\t\t\tsetFlyState(true)
+\t\tend
+
+\t\tlocal moveVec = Vector3.zero
+\t\tif hum.MoveDirection.Magnitude > 0.05 then
+\t\t\tlocal relForward = camera.CFrame:VectorToObjectSpace(hum.MoveDirection).Z
+\t\t\tlocal relRight = camera.CFrame:VectorToObjectSpace(hum.MoveDirection).X
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.W) then
+\t\t\t\tmoveVec += camera.CFrame.LookVector
+\t\t\telseif UserInputService:IsKeyDown(Enum.KeyCode.S) then
+\t\t\t\tmoveVec -= camera.CFrame.LookVector
+\t\t\telseif math.abs(relForward) > 0.05 then
+\t\t\t\tmoveVec += camera.CFrame.LookVector * (-relForward)
+\t\t\tend
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.D) then
+\t\t\t\tmoveVec += camera.CFrame.RightVector
+\t\t\telseif UserInputService:IsKeyDown(Enum.KeyCode.A) then
+\t\t\t\tmoveVec -= camera.CFrame.RightVector
+\t\t\telseif math.abs(relRight) > 0.05 then
+\t\t\t\tmoveVec += camera.CFrame.RightVector * relRight
+\t\t\tend
+\t\telse
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.W) then moveVec += camera.CFrame.LookVector end
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.S) then moveVec -= camera.CFrame.LookVector end
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.D) then moveVec += camera.CFrame.RightVector end
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.A) then moveVec -= camera.CFrame.RightVector end
+\t\tend
+
+\t\tif UserInputService:IsKeyDown(Enum.KeyCode.Space) or UserInputService:IsKeyDown(Enum.KeyCode.E) then
+\t\t\tmoveVec += Vector3.new(0, 1, 0)
+\t\tend
+\t\tif UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.Q) then
+\t\t\tmoveVec -= Vector3.new(0, 1, 0)
+\t\tend
+
+\t\tlocal desiredVel = (moveVec.Magnitude > 0) and (moveVec.Unit * flySpeed) or Vector3.zero
+\t\tif flyVelocity then
+\t\t\tflyVelocity.Velocity = flyVelocity.Velocity:Lerp(desiredVel, math.clamp(dt * 14, 0, 1))
+\t\tend
+\t\tif flyGyro then
+\t\t\tflyGyro.CFrame = CFrame.lookAt(root.Position, root.Position + camera.CFrame.LookVector)
+\t\tend
+\tend
+end)`,
+
+      premium: `-- ERO / PREMIUM (Premium Features: Teleport Tool, Teleport to Player, Aimbot)
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local mouse = player:GetMouse()
+
+-- Clean up previous instance if re-executed
+local existingGui = playerGui:FindFirstChild("EroPremium_Gui")
+if existingGui then
+\texistingGui:Destroy()
+end
+
+-- ScreenGui Setup
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "EroPremium_Gui"
+screenGui.ResetOnSpawn = false
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.Parent = playerGui
+
+-- Circular Toggle Button (Top-Left)
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Name = "ToggleButton"
+toggleBtn.Size = UDim2.new(0, 56, 0, 56)
+toggleBtn.Position = UDim2.new(0, 16, 0, 16)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(20, 20, 32)
+toggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleBtn.Font = Enum.Font.GothamBlack
+toggleBtn.TextSize = 14
+toggleBtn.Text = "FX"
+toggleBtn.BorderSizePixel = 0
+toggleBtn.Parent = screenGui
+
+local toggleCorner = Instance.new("UICorner")
+toggleCorner.CornerRadius = UDim.new(1, 0)
+toggleCorner.Parent = toggleBtn
+
+local toggleStroke = Instance.new("UIStroke")
+toggleStroke.Color = Color3.fromRGB(165, 115, 255)
+toggleStroke.Thickness = 2.2
+toggleStroke.Parent = toggleBtn
+
+-- Main Big Window (Split Left / Right)
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 650, 0, 455)
+mainFrame.Position = UDim2.new(0.5, -325, 0.5, -227)
+mainFrame.BackgroundColor3 = Color3.fromRGB(14, 14, 21)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.ClipsDescendants = true
+mainFrame.Parent = screenGui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 14)
+mainCorner.Parent = mainFrame
+
+local mainStroke = Instance.new("UIStroke")
+mainStroke.Color = Color3.fromRGB(80, 80, 115)
+mainStroke.Thickness = 1.8
+mainStroke.Parent = mainFrame
+
+local mainScale = Instance.new("UIScale")
+mainScale.Scale = 1
+mainScale.Parent = mainFrame
+
+-- Header Bar (Draggable)
+local header = Instance.new("Frame")
+header.Name = "Header"
+header.Size = UDim2.new(1, 0, 0, 48)
+header.BackgroundColor3 = Color3.fromRGB(22, 22, 33)
+header.BorderSizePixel = 0
+header.Parent = mainFrame
+
+local headerCorner = Instance.new("UICorner")
+headerCorner.CornerRadius = UDim.new(0, 14)
+headerCorner.Parent = header
+
+-- Title Label ("ERO" <-> "PREMIUM")
+local isPremiumMode = false
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Name = "RainbowTitle"
+titleLabel.Size = UDim2.new(0, 255, 1, 0)
+titleLabel.Position = UDim2.new(0, 16, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "ERO"
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.Font = Enum.Font.GothamBlack
+titleLabel.TextSize = 19
+titleLabel.Parent = header
+
+-- Switch Button right next to Title
+local switchBtn = Instance.new("TextButton")
+switchBtn.Name = "ModeSwitchButton"
+switchBtn.Size = UDim2.new(0, 125, 0, 30)
+switchBtn.Position = UDim2.new(0, 276, 0.5, -15)
+switchBtn.BackgroundColor3 = Color3.fromRGB(45, 42, 68)
+switchBtn.TextColor3 = Color3.fromRGB(210, 225, 255)
+switchBtn.Font = Enum.Font.GothamBold
+switchBtn.TextSize = 12
+switchBtn.Text = "Switch: PREMIUM"
+switchBtn.BorderSizePixel = 0
+switchBtn.Parent = header
+
+local switchCorner = Instance.new("UICorner")
+switchCorner.CornerRadius = UDim.new(0, 8)
+switchCorner.Parent = switchBtn
+
+local switchStroke = Instance.new("UIStroke")
+switchStroke.Color = Color3.fromRGB(130, 110, 210)
+switchStroke.Thickness = 1.2
+switchStroke.Parent = switchBtn
+
+local rainbowGradient = Instance.new("UIGradient")
+rainbowGradient.Color = ColorSequence.new({
+\tColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 55, 55)),
+\tColorSequenceKeypoint.new(0.17, Color3.fromRGB(255, 165, 35)),
+\tColorSequenceKeypoint.new(0.34, Color3.fromRGB(255, 245, 55)),
+\tColorSequenceKeypoint.new(0.50, Color3.fromRGB(55, 255, 120)),
+\tColorSequenceKeypoint.new(0.67, Color3.fromRGB(55, 195, 255)),
+\tColorSequenceKeypoint.new(0.84, Color3.fromRGB(155, 85, 255)),
+\tColorSequenceKeypoint.new(1.00, Color3.fromRGB(255, 65, 180)),
+})
+rainbowGradient.Parent = titleLabel
+
+-- Close Button
+local closeBtn = Instance.new("TextButton")
+closeBtn.Name = "CloseButton"
+closeBtn.Size = UDim2.new(0, 30, 0, 30)
+closeBtn.Position = UDim2.new(1, -40, 0.5, -15)
+closeBtn.BackgroundColor3 = Color3.fromRGB(42, 42, 58)
+closeBtn.TextColor3 = Color3.fromRGB(240, 240, 250)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 14
+closeBtn.Text = "X"
+closeBtn.BorderSizePixel = 0
+closeBtn.Parent = header
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 8)
+closeCorner.Parent = closeBtn
+
+-- Left Panel: Basic Movement + Premium Features
+local leftPanel = Instance.new("Frame")
+leftPanel.Name = "LeftFeaturesPanel"
+leftPanel.Size = UDim2.new(0.42, -16, 1, -64)
+leftPanel.Position = UDim2.new(0, 12, 0, 56)
+leftPanel.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
+leftPanel.BorderSizePixel = 0
+leftPanel.Parent = mainFrame
+
+local leftCorner = Instance.new("UICorner")
+leftCorner.CornerRadius = UDim.new(0, 10)
+leftCorner.Parent = leftPanel
+
+local leftStroke = Instance.new("UIStroke")
+leftStroke.Color = Color3.fromRGB(54, 54, 78)
+leftStroke.Thickness = 1.2
+leftStroke.Parent = leftPanel
+
+local leftTitle = Instance.new("TextLabel")
+leftTitle.Size = UDim2.new(1, -16, 0, 30)
+leftTitle.Position = UDim2.new(0, 8, 0, 6)
+leftTitle.BackgroundTransparency = 1
+leftTitle.Text = "MOVEMENT & CONTROLS"
+leftTitle.TextColor3 = Color3.fromRGB(175, 190, 255)
+leftTitle.TextXAlignment = Enum.TextXAlignment.Left
+leftTitle.Font = Enum.Font.GothamBold
+leftTitle.TextSize = 13
+leftTitle.Parent = leftPanel
+
+local leftList = Instance.new("ScrollingFrame")
+leftList.Size = UDim2.new(1, -16, 1, -44)
+leftList.Position = UDim2.new(0, 8, 0, 38)
+leftList.BackgroundTransparency = 1
+leftList.ScrollBarThickness = 4
+leftList.CanvasSize = UDim2.new(0, 0, 0, 0)
+leftList.AutomaticCanvasSize = Enum.AutomaticSize.Y
+leftList.Parent = leftPanel
+
+local leftLayout = Instance.new("UIListLayout")
+leftLayout.Padding = UDim.new(0, 8)
+leftLayout.SortOrder = Enum.SortOrder.LayoutOrder
+leftLayout.Parent = leftList
+
+-- Right Panel: Script Box + Bottom Execute Controls
+local rightPanel = Instance.new("Frame")
+rightPanel.Name = "RightExecutorPanel"
+rightPanel.Size = UDim2.new(0.58, -12, 1, -64)
+rightPanel.Position = UDim2.new(0.42, 0, 0, 56)
+rightPanel.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
+rightPanel.BorderSizePixel = 0
+rightPanel.Parent = mainFrame
+
+local rightCorner = Instance.new("UICorner")
+rightCorner.CornerRadius = UDim.new(0, 10)
+rightCorner.Parent = rightPanel
+
+local rightStroke = Instance.new("UIStroke")
+rightStroke.Color = Color3.fromRGB(54, 54, 78)
+rightStroke.Thickness = 1.2
+rightStroke.Parent = rightPanel
+
+local rightTitle = Instance.new("TextLabel")
+rightTitle.Size = UDim2.new(1, -16, 0, 30)
+rightTitle.Position = UDim2.new(0, 10, 0, 6)
+rightTitle.BackgroundTransparency = 1
+rightTitle.Text = "SCRIPT EXECUTOR"
+rightTitle.TextColor3 = Color3.fromRGB(120, 240, 180)
+rightTitle.TextXAlignment = Enum.TextXAlignment.Left
+rightTitle.Font = Enum.Font.GothamBold
+rightTitle.TextSize = 13
+rightTitle.Parent = rightPanel
+
+-- Script Box
+local scriptBox = Instance.new("TextBox")
+scriptBox.Name = "ScriptInput"
+scriptBox.Size = UDim2.new(1, -20, 1, -118)
+scriptBox.Position = UDim2.new(0, 10, 0, 38)
+scriptBox.BackgroundColor3 = Color3.fromRGB(13, 13, 19)
+scriptBox.TextColor3 = Color3.fromRGB(225, 255, 235)
+scriptBox.PlaceholderColor3 = Color3.fromRGB(115, 115, 145)
+scriptBox.PlaceholderText = "-- Paste script or require(id / ModuleScript) here..."
+scriptBox.Text = ""
+scriptBox.MultiLine = true
+scriptBox.ClearTextOnFocus = false
+scriptBox.TextWrapped = true
+scriptBox.TextXAlignment = Enum.TextXAlignment.Left
+scriptBox.TextYAlignment = Enum.TextYAlignment.Top
+scriptBox.Font = Enum.Font.Code
+scriptBox.TextSize = 14
+scriptBox.BorderSizePixel = 0
+scriptBox.Parent = rightPanel
+
+local boxCorner = Instance.new("UICorner")
+boxCorner.CornerRadius = UDim.new(0, 8)
+boxCorner.Parent = scriptBox
+
+local boxStroke = Instance.new("UIStroke")
+boxStroke.Color = Color3.fromRGB(58, 58, 82)
+boxStroke.Thickness = 1.2
+boxStroke.Parent = scriptBox
+
+local boxPadding = Instance.new("UIPadding")
+boxPadding.PaddingTop = UDim.new(0, 10)
+boxPadding.PaddingBottom = UDim.new(0, 10)
+boxPadding.PaddingLeft = UDim.new(0, 10)
+boxPadding.PaddingRight = UDim.new(0, 10)
+boxPadding.Parent = scriptBox
+
+-- Status Label
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Name = "StatusLabel"
+statusLabel.Size = UDim2.new(1, -20, 0, 22)
+statusLabel.Position = UDim2.new(0, 10, 1, -74)
+statusLabel.BackgroundTransparency = 1
+statusLabel.TextColor3 = Color3.fromRGB(175, 175, 205)
+statusLabel.TextXAlignment = Enum.TextXAlignment.Left
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.TextSize = 12
+statusLabel.Text = "Status: Ready (ERO)"
+statusLabel.Parent = rightPanel
+
+-- Bottom Execute & Clear Buttons on Right Panel
+local runBtn = Instance.new("TextButton")
+runBtn.Name = "ExecuteButton"
+runBtn.Size = UDim2.new(0.66, -14, 0, 40)
+runBtn.Position = UDim2.new(0, 10, 1, -48)
+runBtn.BackgroundColor3 = Color3.fromRGB(42, 130, 82)
+runBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+runBtn.Font = Enum.Font.GothamBold
+runBtn.TextSize = 14
+runBtn.Text = "Execute"
+runBtn.BorderSizePixel = 0
+runBtn.Parent = rightPanel
+
+local runCorner = Instance.new("UICorner")
+runCorner.CornerRadius = UDim.new(0, 8)
+runCorner.Parent = runBtn
+
+local clearBtn = Instance.new("TextButton")
+clearBtn.Name = "ClearButton"
+clearBtn.Size = UDim2.new(0.34, -10, 0, 40)
+clearBtn.Position = UDim2.new(0.66, 0, 1, -48)
+clearBtn.BackgroundColor3 = Color3.fromRGB(48, 48, 66)
+clearBtn.TextColor3 = Color3.fromRGB(240, 240, 250)
+clearBtn.Font = Enum.Font.GothamBold
+clearBtn.TextSize = 14
+clearBtn.Text = "Clear"
+clearBtn.BorderSizePixel = 0
+clearBtn.Parent = rightPanel
+
+local clearCorner = Instance.new("UICorner")
+clearCorner.CornerRadius = UDim.new(0, 8)
+clearCorner.Parent = clearBtn
+
+-- Smooth Window Open / Close Animation
+local isGuiOpen = true
+local function setGuiVisible(visible)
+\tisGuiOpen = visible
+\tif visible then
+\t\tmainFrame.Visible = true
+\t\tmainScale.Scale = 0.92
+\t\tTweenService:Create(
+\t\t\tmainScale,
+\t\t\tTweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+\t\t\t{ Scale = 1 }
+\t\t):Play()
+\telse
+\t\tlocal tween = TweenService:Create(
+\t\t\tmainScale,
+\t\t\tTweenInfo.new(0.16, Enum.EasingStyle.Quint, Enum.EasingDirection.In),
+\t\t\t{ Scale = 0.92 }
+\t\t)
+\t\ttween:Play()
+\t\ttween.Completed:Connect(function()
+\t\t\tif not isGuiOpen then
+\t\t\t\tmainFrame.Visible = false
+\t\t\tend
+\t\tend)
+\tend
+end
+
+toggleBtn.MouseButton1Click:Connect(function()
+\tsetGuiVisible(not isGuiOpen)
+end)
+
+closeBtn.MouseButton1Click:Connect(function()
+\tsetGuiVisible(false)
+end)
+
+-- Smooth Dragging via TweenService
+local dragging, dragInput, dragStart, startPos
+header.InputBegan:Connect(function(input)
+\tif input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+\t\tdragging = true
+\t\tdragStart = input.Position
+\t\tstartPos = mainFrame.Position
+
+\t\tinput.Changed:Connect(function()
+\t\t\tif input.UserInputState == Enum.UserInputState.End then
+\t\t\t\tdragging = false
+\t\t\tend
+\t\tend)
+\tend
+end)
+
+header.InputChanged:Connect(function(input)
+\tif input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+\t\tdragInput = input
+\tend
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+\tif input == dragInput and dragging then
+\t\tlocal delta = input.Position - dragStart
+\t\tlocal targetPos = UDim2.new(
+\t\t\tstartPos.X.Scale,
+\t\t\tstartPos.X.Offset + delta.X,
+\t\t\tstartPos.Y.Scale,
+\t\t\tstartPos.Y.Offset + delta.Y
+\t\t)
+\t\tTweenService:Create(
+\t\t\tmainFrame,
+\t\t\tTweenInfo.new(0.06, Enum.EasingStyle.Linear, Enum.EasingDirection.Out),
+\t\t\t{ Position = targetPos }
+\t\t):Play()
+\tend
+end)
+
+-- Helper: Create Smooth Styled Toggle in Left Panel
+local function createLeftToggle(labelText, order, isPremiumOnly, callback)
+\tlocal btn = Instance.new("TextButton")
+\tbtn.Size = UDim2.new(1, 0, 0, 40)
+\tbtn.BackgroundColor3 = isPremiumOnly and Color3.fromRGB(42, 34, 22) or Color3.fromRGB(30, 30, 44)
+\tbtn.TextColor3 = isPremiumOnly and Color3.fromRGB(255, 225, 130) or Color3.fromRGB(240, 240, 250)
+\tbtn.Font = Enum.Font.GothamSemibold
+\tbtn.TextSize = 13
+\tbtn.Text = labelText .. ": OFF"
+\tbtn.LayoutOrder = order
+\tbtn.Visible = not isPremiumOnly
+\tbtn.BorderSizePixel = 0
+\tbtn.Parent = leftList
+
+\tlocal corner = Instance.new("UICorner")
+\tcorner.CornerRadius = UDim.new(0, 8)
+\tcorner.Parent = btn
+
+\tlocal stroke = Instance.new("UIStroke")
+\tstroke.Color = isPremiumOnly and Color3.fromRGB(185, 145, 55) or Color3.fromRGB(65, 65, 92)
+\tstroke.Thickness = 1
+\tstroke.Parent = btn
+
+\tlocal state = false
+\tbtn.MouseButton1Click:Connect(function()
+\t\tstate = not state
+\t\tbtn.Text = labelText .. (state and ": ON" or ": OFF")
+\t\tlocal offColor = isPremiumOnly and Color3.fromRGB(42, 34, 22) or Color3.fromRGB(30, 30, 44)
+\t\tlocal onColor = isPremiumOnly and Color3.fromRGB(155, 110, 30) or Color3.fromRGB(45, 125, 80)
+\t\tTweenService:Create(
+\t\t\tbtn,
+\t\t\tTweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+\t\t\t{ BackgroundColor3 = state and onColor or offColor }
+\t\t):Play()
+\t\tcallback(state, btn)
+\tend)
+
+\treturn btn
+end
+
+-- Helper: Create Action Button in Left Panel
+local function createLeftAction(labelText, order, isPremiumOnly, callback)
+\tlocal btn = Instance.new("TextButton")
+\tbtn.Size = UDim2.new(1, 0, 0, 40)
+\tbtn.BackgroundColor3 = isPremiumOnly and Color3.fromRGB(52, 40, 24) or Color3.fromRGB(34, 34, 50)
+\tbtn.TextColor3 = isPremiumOnly and Color3.fromRGB(255, 230, 145) or Color3.fromRGB(240, 240, 250)
+\tbtn.Font = Enum.Font.GothamBold
+\tbtn.TextSize = 13
+\tbtn.Text = labelText
+\tbtn.LayoutOrder = order
+\tbtn.Visible = not isPremiumOnly
+\tbtn.BorderSizePixel = 0
+\tbtn.Parent = leftList
+
+\tlocal corner = Instance.new("UICorner")
+\tcorner.CornerRadius = UDim.new(0, 8)
+\tcorner.Parent = btn
+
+\tlocal stroke = Instance.new("UIStroke")
+\tstroke.Color = isPremiumOnly and Color3.fromRGB(195, 155, 60) or Color3.fromRGB(65, 65, 92)
+\tstroke.Thickness = 1
+\tstroke.Parent = btn
+
+\tbtn.MouseButton1Click:Connect(function()
+\t\tcallback(btn)
+\tend)
+
+\treturn btn
+end
+
+-- Movement & Premium States
+local speed80Enabled = false
+local jump150Enabled = false
+local doubleJumpEnabled = false
+local flyEnabled = false
+local aimbotEnabled = false
+local flySpeed = 80
+local airJumpsLeft = 1
+
+local flyVelocity = nil
+local flyGyro = nil
+
+local function applyJumpPower(hum, enabled)
+\tif not hum then return end
+\tif enabled then
+\t\thum.UseJumpPower = true
+\t\thum.JumpPower = 150
+\telse
+\t\thum.JumpPower = 50
+\t\thum.UseJumpPower = false
+\t\thum.JumpHeight = 7.2
+\tend
+end
+
+local function clearFlyMovers()
+\tif flyVelocity then
+\t\tflyVelocity:Destroy()
+\t\tflyVelocity = nil
+\tend
+\tif flyGyro then
+\t\tflyGyro:Destroy()
+\t\tflyGyro = nil
+\tend
+end
+
+local function setFlyState(enabled)
+\tflyEnabled = enabled
+\tlocal char = player.Character
+\tlocal root = char and char:FindFirstChild("HumanoidRootPart")
+\tlocal hum = char and char:FindFirstChildOfClass("Humanoid")
+
+\tif enabled and root and hum then
+\t\tclearFlyMovers()
+\t\thum.PlatformStand = true
+\t\troot.AssemblyLinearVelocity = Vector3.zero
+\t\troot.AssemblyAngularVelocity = Vector3.zero
+
+\t\tlocal bv = Instance.new("BodyVelocity")
+\t\tbv.Name = "FlyVelocity"
+\t\tbv.MaxForce = Vector3.new(1e6, 1e6, 1e6)
+\t\tbv.P = 12500
+\t\tbv.Velocity = Vector3.zero
+\t\tbv.Parent = root
+\t\tflyVelocity = bv
+
+\t\tlocal bg = Instance.new("BodyGyro")
+\t\tbg.Name = "FlyGyro"
+\t\tbg.MaxTorque = Vector3.new(1e6, 1e6, 1e6)
+\t\tbg.P = 8000
+\t\tbg.D = 250
+\t\tbg.CFrame = root.CFrame
+\t\tbg.Parent = root
+\t\tflyGyro = bg
+\telse
+\t\tclearFlyMovers()
+\t\tif hum then
+\t\t\thum.PlatformStand = false
+\t\tend
+\t\tif root then
+\t\t\troot.AssemblyLinearVelocity = Vector3.zero
+\t\t\troot.AssemblyAngularVelocity = Vector3.zero
+\t\tend
+\tend
+end
+
+-- Double Jump Listener: 1 normal jump + 1 mid-air jump without multiplying jump power
+UserInputService.JumpRequest:Connect(function()
+\tif not doubleJumpEnabled or flyEnabled then return end
+\tlocal char = player.Character
+\tlocal hum = char and char:FindFirstChildOfClass("Humanoid")
+\tlocal root = char and char:FindFirstChild("HumanoidRootPart")
+\tif not hum or not root then return end
+
+\tlocal state = hum:GetState()
+\tif state == Enum.HumanoidStateType.Freefall or state == Enum.HumanoidStateType.FallingDown then
+\t\tif airJumpsLeft > 0 then
+\t\t\tairJumpsLeft -= 1
+\t\t\thum:ChangeState(Enum.HumanoidStateType.Jumping)
+\t\t\troot.AssemblyLinearVelocity = Vector3.new(
+\t\t\t\troot.AssemblyLinearVelocity.X,
+\t\t\t\t50,
+\t\t\t\troot.AssemblyLinearVelocity.Z
+\t\t\t)
+\t\tend
+\tend
+end)
+
+local function hookCharacter(char)
+\tairJumpsLeft = 1
+\tclearFlyMovers()
+\tlocal hum = char:WaitForChild("Humanoid", 5)
+\tif hum then
+\t\thum.StateChanged:Connect(function(_, newState)
+\t\t\tif newState == Enum.HumanoidStateType.Landed
+\t\t\t\tor newState == Enum.HumanoidStateType.Running
+\t\t\t\tor newState == Enum.HumanoidStateType.Jumping then
+\t\t\t\tairJumpsLeft = 1
+\t\t\tend
+\t\tend)
+\t\tif speed80Enabled then
+\t\t\thum.WalkSpeed = 80
+\t\tend
+\t\tif jump150Enabled then
+\t\t\tapplyJumpPower(hum, true)
+\t\tend
+\t\tif flyEnabled then
+\t\t\ttask.defer(function()
+\t\t\t\tif flyEnabled then
+\t\t\t\t\tsetFlyState(true)
+\t\t\t\tend
+\t\t\tend)
+\t\tend
+\tend
+end
+
+if player.Character then
+\thookCharacter(player.Character)
+end
+player.CharacterAdded:Connect(hookCharacter)
+
+-- Standard Left Toggles (Available in ERO & PREMIUM)
+createLeftToggle("80 Speed", 1, false, function(enabled)
+\tspeed80Enabled = enabled
+\tlocal char = player.Character
+\tlocal hum = char and char:FindFirstChildOfClass("Humanoid")
+\tif hum then
+\t\thum.WalkSpeed = enabled and 80 or 16
+\tend
+end)
+
+createLeftToggle("150 Jump Power", 2, false, function(enabled)
+\tjump150Enabled = enabled
+\tlocal char = player.Character
+\tlocal hum = char and char:FindFirstChildOfClass("Humanoid")
+\tapplyJumpPower(hum, enabled)
+end)
+
+createLeftToggle("Double Jump", 3, false, function(enabled)
+\tdoubleJumpEnabled = enabled
+\tairJumpsLeft = 1
+end)
+
+createLeftToggle("Fly (Smooth)", 4, false, function(enabled)
+\tsetFlyState(enabled)
+end)
+
+-- PREMIUM SECTION HEADER (Only visible in PREMIUM)
+local premiumHeader = Instance.new("TextLabel")
+premiumHeader.Size = UDim2.new(1, 0, 0, 24)
+premiumHeader.BackgroundTransparency = 1
+premiumHeader.Text = "★ PREMIUM"
+premiumHeader.TextColor3 = Color3.fromRGB(255, 210, 85)
+premiumHeader.TextXAlignment = Enum.TextXAlignment.Left
+premiumHeader.Font = Enum.Font.GothamBlack
+premiumHeader.TextSize = 12
+premiumHeader.LayoutOrder = 5
+premiumHeader.Visible = false
+premiumHeader.Parent = leftList
+
+-- 1. PREMIUM: Give Click Teleport Tool
+local tpToolBtn = createLeftAction("Get Teleport Tool", 6, true, function()
+\tlocal backpack = player:FindFirstChildOfClass("Backpack")
+\tlocal char = player.Character
+\tif not backpack then return end
+
+\tlocal oldBag = backpack:FindFirstChild("Teleport Tool")
+\tif oldBag then oldBag:Destroy() end
+\tif char then
+\t\tlocal oldChar = char:FindFirstChild("Teleport Tool")
+\t\tif oldChar then oldChar:Destroy() end
+\tend
+
+\tlocal tool = Instance.new("Tool")
+\ttool.Name = "Teleport Tool"
+\ttool.RequiresHandle = false
+\ttool.CanBeDropped = false
+\ttool.ToolTip = "Click anywhere to teleport"
+
+\ttool.Activated:Connect(function()
+\t\tlocal currentChar = player.Character
+\t\tlocal root = currentChar and currentChar:FindFirstChild("HumanoidRootPart")
+\t\tif root and mouse and mouse.Hit then
+\t\t\troot.CFrame = CFrame.new(mouse.Hit.Position + Vector3.new(0, 3.2, 0))
+\t\tend
+\tend)
+
+\ttool.Parent = backpack
+\tstatusLabel.Text = "Status: Added Teleport Tool to Backpack"
+end)
+
+-- 2. PREMIUM: Teleport To Player (Cycle Target + TP Button)
+local tpPlayerRow = Instance.new("Frame")
+tpPlayerRow.Size = UDim2.new(1, 0, 0, 40)
+tpPlayerRow.BackgroundTransparency = 1
+tpPlayerRow.LayoutOrder = 7
+tpPlayerRow.Visible = false
+tpPlayerRow.Parent = leftList
+
+local selectedPlayerBtn = Instance.new("TextButton")
+selectedPlayerBtn.Size = UDim2.new(0.64, -3, 1, 0)
+selectedPlayerBtn.Position = UDim2.new(0, 0, 0, 0)
+selectedPlayerBtn.BackgroundColor3 = Color3.fromRGB(42, 34, 22)
+selectedPlayerBtn.TextColor3 = Color3.fromRGB(255, 230, 145)
+selectedPlayerBtn.Font = Enum.Font.GothamSemibold
+selectedPlayerBtn.TextSize = 12
+selectedPlayerBtn.TextTruncate = Enum.TextTruncate.AtEnd
+selectedPlayerBtn.Text = "Target: None"
+selectedPlayerBtn.BorderSizePixel = 0
+selectedPlayerBtn.Parent = tpPlayerRow
+
+local selCorner = Instance.new("UICorner")
+selCorner.CornerRadius = UDim.new(0, 8)
+selCorner.Parent = selectedPlayerBtn
+
+local selStroke = Instance.new("UIStroke")
+selStroke.Color = Color3.fromRGB(185, 145, 55)
+selStroke.Thickness = 1
+selStroke.Parent = selectedPlayerBtn
+
+local tpNowBtn = Instance.new("TextButton")
+tpNowBtn.Size = UDim2.new(0.36, -3, 1, 0)
+tpNowBtn.Position = UDim2.new(0.64, 3, 0, 0)
+tpNowBtn.BackgroundColor3 = Color3.fromRGB(175, 125, 35)
+tpNowBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+tpNowBtn.Font = Enum.Font.GothamBold
+tpNowBtn.TextSize = 12
+tpNowBtn.Text = "TP To"
+tpNowBtn.BorderSizePixel = 0
+tpNowBtn.Parent = tpPlayerRow
+
+local tpNowCorner = Instance.new("UICorner")
+tpNowCorner.CornerRadius = UDim.new(0, 8)
+tpNowCorner.Parent = tpNowBtn
+
+local targetPlayerIndex = 1
+local selectedTargetPlayer = nil
+
+local function refreshTargetPlayer()
+\tlocal others = {}
+\tfor _, plr in ipairs(Players:GetPlayers()) do
+\t\tif plr ~= player then
+\t\t\ttable.insert(others, plr)
+\t\tend
+\tend
+
+\tif #others == 0 then
+\t\tselectedTargetPlayer = nil
+\t\tselectedPlayerBtn.Text = "Target: None"
+\t\treturn
+\tend
+
+\tif targetPlayerIndex > #others then
+\t\ttargetPlayerIndex = 1
+\tend
+\tselectedTargetPlayer = others[targetPlayerIndex]
+\tselectedPlayerBtn.Text = "Target: " .. selectedTargetPlayer.DisplayName
+end
+
+refreshTargetPlayer()
+Players.PlayerAdded:Connect(refreshTargetPlayer)
+Players.PlayerRemoving:Connect(refreshTargetPlayer)
+
+selectedPlayerBtn.MouseButton1Click:Connect(function()
+\tlocal others = {}
+\tfor _, plr in ipairs(Players:GetPlayers()) do
+\t\tif plr ~= player then
+\t\t\ttable.insert(others, plr)
+\t\tend
+\tend
+\tif #others == 0 then
+\t\trefreshTargetPlayer()
+\t\treturn
+\tend
+\ttargetPlayerIndex = (targetPlayerIndex % #others) + 1
+\tselectedTargetPlayer = others[targetPlayerIndex]
+\tselectedPlayerBtn.Text = "Target: " .. selectedTargetPlayer.DisplayName
+end)
+
+tpNowBtn.MouseButton1Click:Connect(function()
+\tif not selectedTargetPlayer or not selectedTargetPlayer.Parent then
+\t\trefreshTargetPlayer()
+\tend
+\tlocal targetChar = selectedTargetPlayer and selectedTargetPlayer.Character
+\tlocal targetRoot = targetChar and targetChar:FindFirstChild("HumanoidRootPart")
+\tlocal myRoot = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+
+\tif myRoot and targetRoot then
+\t\tmyRoot.CFrame = targetRoot.CFrame * CFrame.new(0, 0, 3)
+\t\tstatusLabel.Text = "Status: Teleported to " .. selectedTargetPlayer.DisplayName
+\telse
+\t\tstatusLabel.Text = "Status: No valid player target found"
+\tend
+end)
+
+-- 3. PREMIUM: Smooth Camera Aimbot (Nearest Visible Target to Crosshair)
+local aimbotBtn = createLeftToggle("Aimbot (Smooth)", 8, true, function(enabled)
+\taimbotEnabled = enabled
+\tstatusLabel.Text = enabled and "Status: Aimbot ON (locks nearest target)" or "Status: Aimbot OFF"
+end)
+
+-- Mode Switcher: ERO <-> PREMIUM
+local function updateModeDisplay()
+\tif isPremiumMode then
+\t\ttitleLabel.Text = "PREMIUM"
+\t\tswitchBtn.Text = "Switch: ERO"
+\t\tswitchBtn.BackgroundColor3 = Color3.fromRGB(115, 75, 25)
+\t\tswitchBtn.TextColor3 = Color3.fromRGB(255, 225, 110)
+\t\tmainStroke.Color = Color3.fromRGB(255, 195, 70)
+\telse
+\t\ttitleLabel.Text = "ERO"
+\t\tswitchBtn.Text = "Switch: PREMIUM"
+\t\tswitchBtn.BackgroundColor3 = Color3.fromRGB(45, 42, 68)
+\t\tswitchBtn.TextColor3 = Color3.fromRGB(210, 225, 255)
+\t\tmainStroke.Color = Color3.fromRGB(80, 80, 115)
+\tend
+
+\tpremiumHeader.Visible = isPremiumMode
+\ttpToolBtn.Visible = isPremiumMode
+\ttpPlayerRow.Visible = isPremiumMode
+\taimbotBtn.Visible = isPremiumMode
+
+\tTweenService:Create(
+\t\ttitleLabel,
+\t\tTweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+\t\t{ TextSize = 20 }
+\t):Play()
+\ttask.delay(0.14, function()
+\t\tif titleLabel and titleLabel.Parent then
+\t\t\tTweenService:Create(
+\t\t\t\ttitleLabel,
+\t\t\t\tTweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+\t\t\t\t{ TextSize = 19 }
+\t\t\t):Play()
+\t\tend
+\tend)
+
+\tstatusLabel.Text = "Status: Switched to " .. titleLabel.Text
+end
+
+switchBtn.MouseButton1Click:Connect(function()
+\tisPremiumMode = not isPremiumMode
+\tupdateModeDisplay()
+end)
+
+-- Custom Require Resolver for Script Box
+local function resolveRequire(target)
+\tif typeof(target) == "number" then
+\t\tif typeof(game.HttpGet) == "function" and typeof(loadstring) == "function" then
+\t\t\tlocal okHttp, body = pcall(function()
+\t\t\t\treturn game:HttpGet("https://assetdelivery.roblox.com/v1/asset/?id=" .. tostring(target))
+\t\t\tend)
+\t\t\tif okHttp and type(body) == "string" and #body > 0 then
+\t\t\t\tlocal chunk = loadstring(body)
+\t\t\t\tif chunk then
+\t\t\t\t\treturn chunk()
+\t\t\t\tend
+\t\t\tend
+\t\tend
+
+\t\tif typeof(game.GetObjects) == "function" then
+\t\t\tlocal okObj, objs = pcall(function()
+\t\t\t\treturn game:GetObjects("rbxassetid://" .. tostring(target))
+\t\t\tend)
+\t\t\tif okObj and type(objs) == "table" then
+\t\t\t\tfor _, obj in ipairs(objs) do
+\t\t\t\t\tif obj:IsA("ModuleScript") then
+\t\t\t\t\t\treturn require(obj)
+\t\t\t\t\tend
+\t\t\t\tend
+\t\t\tend
+\t\tend
+
+\t\terror("Could not load required asset ID: " .. tostring(target))
+\tend
+
+\treturn require(target)
+end
+
+local function runCode(sourceCode)
+\tlocal loader = (typeof(loadstring) == "function") and loadstring or nil
+\tif not loader then
+\t\treturn false, "loadstring unavailable in this environment"
+\tend
+
+\tlocal fn, compileErr = loader(sourceCode)
+\tif not fn then
+\t\treturn false, "Syntax Error: " .. tostring(compileErr)
+\tend
+
+\tif typeof(setfenv) == "function" then
+\t\tlocal env = setmetatable({
+\t\t\trequire = resolveRequire,
+\t\t}, {
+\t\t\t__index = function(_, k)
+\t\t\t\treturn getfenv(0)[k]
+\t\t\tend,
+\t\t\t__newindex = function(_, k, v)
+\t\t\t\tgetfenv(0)[k] = v
+\t\t\tend,
+\t\t})
+\t\tsetfenv(fn, env)
+\tend
+
+\tlocal ok, runErr = pcall(fn)
+\tif not ok then
+\t\treturn false, "Runtime Error: " .. tostring(runErr)
+\tend
+
+\treturn true, "Executed successfully"
+end
+
+runBtn.MouseButton1Click:Connect(function()
+\tlocal sourceCode = scriptBox.Text
+\tif sourceCode == "" or sourceCode:match("^%s*$") then
+\t\tstatusLabel.Text = "Status: Script box is empty"
+\t\treturn
+\tend
+
+\tstatusLabel.Text = "Status: Executing..."
+\ttask.spawn(function()
+\t\tlocal ok, msg = runCode(sourceCode)
+\t\tstatusLabel.Text = ok and ("Status: " .. msg) or msg
+\tend)
+end)
+
+clearBtn.MouseButton1Click:Connect(function()
+\tscriptBox.Text = ""
+\tstatusLabel.Text = "Status: Cleared"
+end)
+
+-- Helper: Find Nearest Alive Player Head near Screen Center
+local function getClosestAimTarget()
+\tlocal camera = workspace.CurrentCamera
+\tif not camera then return nil end
+
+\tlocal viewportCenter = camera.ViewportSize * 0.5
+\tlocal bestHead = nil
+\tlocal shortestScreenDist = 320
+
+\tfor _, plr in ipairs(Players:GetPlayers()) do
+\t\tif plr ~= player and plr.Character then
+\t\t\tlocal hum = plr.Character:FindFirstChildOfClass("Humanoid")
+\t\t\tlocal head = plr.Character:FindFirstChild("Head")
+\t\t\tif hum and hum.Health > 0 and head then
+\t\t\t\tlocal screenPos, onScreen = camera:WorldToViewportPoint(head.Position)
+\t\t\t\tif onScreen and screenPos.Z > 0 then
+\t\t\t\t\tlocal dist = (Vector2.new(screenPos.X, screenPos.Y) - viewportCenter).Magnitude
+\t\t\t\t\tif dist < shortestScreenDist then
+\t\t\t\t\t\tshortestScreenDist = dist
+\t\t\t\t\t\tbestHead = head
+\t\t\t\t\tend
+\t\t\t\tend
+\t\t\tend
+\t\tend
+\tend
+
+\treturn bestHead
+end
+
+-- Main Loop: Rainbow Title + Persistent Stats + Smooth Fly + Aimbot
+local hueOffset = 0
+RunService.RenderStepped:Connect(function(dt)
+\thueOffset = (hueOffset + dt * 0.35) % 1
+\trainbowGradient.Offset = Vector2.new(hueOffset - 0.5, 0)
+
+\tlocal char = player.Character
+\tlocal hum = char and char:FindFirstChildOfClass("Humanoid")
+\tlocal root = char and char:FindFirstChild("HumanoidRootPart")
+\tlocal camera = workspace.CurrentCamera
+
+\tif hum and speed80Enabled and hum.WalkSpeed ~= 80 then
+\t\thum.WalkSpeed = 80
+\tend
+
+\tif hum and jump150Enabled then
+\t\tif not hum.UseJumpPower or hum.JumpPower ~= 150 then
+\t\t\tapplyJumpPower(hum, true)
+\t\tend
+\tend
+
+\tif flyEnabled and root and hum and camera then
+\t\tif not flyVelocity or not flyVelocity.Parent or not flyGyro or not flyGyro.Parent then
+\t\t\tsetFlyState(true)
+\t\tend
+
+\t\tlocal moveVec = Vector3.zero
+
+\t\tif hum.MoveDirection.Magnitude > 0.05 then
+\t\t\tlocal relForward = camera.CFrame:VectorToObjectSpace(hum.MoveDirection).Z
+\t\t\tlocal relRight = camera.CFrame:VectorToObjectSpace(hum.MoveDirection).X
+
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.W) then
+\t\t\t\tmoveVec += camera.CFrame.LookVector
+\t\t\telseif UserInputService:IsKeyDown(Enum.KeyCode.S) then
+\t\t\t\tmoveVec -= camera.CFrame.LookVector
+\t\t\telseif math.abs(relForward) > 0.05 then
+\t\t\t\tmoveVec += camera.CFrame.LookVector * (-relForward)
+\t\t\tend
+
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.D) then
+\t\t\t\tmoveVec += camera.CFrame.RightVector
+\t\t\telseif UserInputService:IsKeyDown(Enum.KeyCode.A) then
+\t\t\t\tmoveVec -= camera.CFrame.RightVector
+\t\t\telseif math.abs(relRight) > 0.05 then
+\t\t\t\tmoveVec += camera.CFrame.RightVector * relRight
+\t\t\tend
+\t\telse
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.W) then
+\t\t\t\tmoveVec += camera.CFrame.LookVector
+\t\t\tend
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.S) then
+\t\t\t\tmoveVec -= camera.CFrame.LookVector
+\t\t\tend
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.D) then
+\t\t\t\tmoveVec += camera.CFrame.RightVector
+\t\t\tend
+\t\t\tif UserInputService:IsKeyDown(Enum.KeyCode.A) then
+\t\t\t\tmoveVec -= camera.CFrame.RightVector
+\t\t\tend
+\t\tend
+
+\t\tif UserInputService:IsKeyDown(Enum.KeyCode.Space) or UserInputService:IsKeyDown(Enum.KeyCode.E) then
+\t\t\tmoveVec += Vector3.new(0, 1, 0)
+\t\tend
+\t\tif UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.Q) then
+\t\t\tmoveVec -= Vector3.new(0, 1, 0)
+\t\tend
+
+\t\tlocal desiredVel = (moveVec.Magnitude > 0) and (moveVec.Unit * flySpeed) or Vector3.zero
+\t\tif flyVelocity then
+\t\t\tflyVelocity.Velocity = flyVelocity.Velocity:Lerp(desiredVel, math.clamp(dt * 14, 0, 1))
+\t\tend
+\t\tif flyGyro then
+\t\t\tflyGyro.CFrame = CFrame.lookAt(root.Position, root.Position + camera.CFrame.LookVector)
+\t\tend
+\tend
+
+\tif aimbotEnabled and camera then
+\t\tlocal targetHead = getClosestAimTarget()
+\t\tif targetHead then
+\t\t\tlocal goalCFrame = CFrame.lookAt(camera.CFrame.Position, targetHead.Position)
+\t\t\tcamera.CFrame = camera.CFrame:Lerp(goalCFrame, math.clamp(dt * 14, 0, 1))
+\t\tend
+\tend
+end)`
+    };
+
+    let activePadType = 'ero';
+
+    // Smooth Scroll Helper with Eased Timing
+    function smoothScrollToElement(targetEl, duration = 650) {
+      if (!targetEl) return;
+      const startY = window.scrollY || window.pageYOffset || 0;
+      const targetY = targetEl.getBoundingClientRect().top + startY - 16;
+      const distance = targetY - startY;
+      let startTime = null;
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    // Modal Open / Close Helpers
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add('open');
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.remove('open');
+    }
+
+    // Open On-Demand Script Pad Only When Clicking "Open Script Pad"
+    function openScriptPad(type) {
+      activePadType = type === 'premium' ? 'premium' : 'ero';
+      const isPremium = activePadType === 'premium';
+      const badgeEl = document.getElementById('scriptPadBadge');
+      const titleEl = document.getElementById('scriptPadTitle');
+      const areaEl = document.getElementById('padScriptArea');
+      const feedbackEl = document.getElementById('padCopyFeedback');
+
+      badgeEl.textContent = isPremium ? '2ND UI • PREMIUM' : '1ST UI • ERO';
+      badgeEl.className = isPremium
+        ? 'text-xs font-extrabold uppercase tracking-wider text-amber-300'
+        : 'text-xs font-extrabold uppercase tracking-wider text-emerald-400';
+
+      titleEl.textContent = isPremium ? 'Script Pad — PREMIUM' : 'Script Pad — ERO';
+      areaEl.className = isPremium
+        ? 'w-full h-72 sm:h-80 bg-transparent text-amber-200 font-mono text-xs sm:text-sm resize-none focus:outline-none leading-relaxed'
+        : 'w-full h-72 sm:h-80 bg-transparent text-emerald-300 font-mono text-xs sm:text-sm resize-none focus:outline-none leading-relaxed';
+
+      areaEl.value = LUAU_SCRIPTS[activePadType];
+      feedbackEl.textContent = '';
+      openModal('scriptPadModal');
+    }
+
+    // Clipboard Copy Helper
+    function copyTextToClipboard(text) {
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.top = '-9999px';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.focus();
+        tempArea.select();
+        tempArea.setSelectionRange(0, tempArea.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function copyScriptByType(type) {
+      const isPremium = type === 'premium';
+      const code = LUAU_SCRIPTS[isPremium ? 'premium' : 'ero'];
+      const feedbackEl = document.getElementById(isPremium ? 'premiumCardFeedback' : 'eroCardFeedback');
+      const labelEl = document.getElementById(isPremium ? 'copyPremiumCardLabel' : 'copyEroCardLabel');
+      const copied = copyTextToClipboard(code);
+
+      if (copied) {
+        feedbackEl.textContent = isPremium ? '✓ Copied PREMIUM Luau script!' : '✓ Copied ERO Luau script!';
+        labelEl.textContent = 'Copied!';
+        setTimeout(() => {
+          feedbackEl.textContent = '';
+          labelEl.textContent = 'Copy Script';
+        }, 2200);
+      } else {
+        openScriptPad(type);
+      }
+    }
+
+    document.getElementById('padCopyBtn').addEventListener('click', () => {
+      const code = LUAU_SCRIPTS[activePadType];
+      const feedbackEl = document.getElementById('padCopyFeedback');
+      const labelEl = document.getElementById('padCopyLabel');
+      const copied = copyTextToClipboard(code);
+
+      if (copied) {
+        feedbackEl.textContent = '✓ Copied to clipboard!';
+        labelEl.textContent = 'Copied!';
+        setTimeout(() => {
+          feedbackEl.textContent = '';
+          labelEl.textContent = 'Copy Script';
+        }, 2200);
+      } else {
+        const areaEl = document.getElementById('padScriptArea');
+        areaEl.focus();
+        areaEl.select();
+        feedbackEl.textContent = 'Highlighted—tap Copy on your device.';
+      }
+    });
+
+    document.getElementById('openAboutBtn').addEventListener('click', () => openModal('aboutModal'));
+
+    // Smooth teleport/scroll to the 2-UI Script section when clicking Get Script
+    document.getElementById('openScriptBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      smoothScrollToElement(document.getElementById('script-ui-section'), 680);
+    });
+
+    // Smooth jump back to top
+    document.querySelectorAll('a[href="#top-hero"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        smoothScrollToElement(document.getElementById('top-hero'), 600);
+      });
+    });
+
+    // Close buttons & backdrop click
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        closeModal(btn.getAttribute('data-close-modal'));
+      });
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          backdrop.classList.remove('open');
+        }
+      });
+    });
+
+    // Escape key closes active modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+      }
+    });
+  </script>
+</body>
+</html>
